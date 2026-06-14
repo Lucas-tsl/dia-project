@@ -1,0 +1,46 @@
+# Fichiers temporaires Word/Office
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# Environnement Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Secrets — NE JAMAIS versionner
+.env
+*.env.local
+
+# Modèles ML (trop lourds pour Git — utiliser Git LFS si nécessaire)
+models/
+*.pkl
+*.joblib
+*.h5
+
+# Node.js
+node_modules/
+package-lock.json
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# Fichiers CSV racine (dataset versionné dans data/)
+/sessions_novi_dataset.csv
+
+# Logs
+logs/
+*.log
+
+# Outputs temporaires
+outputs/
+*.tmp
