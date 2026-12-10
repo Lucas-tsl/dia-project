@@ -1,4 +1,5 @@
-const pptxgen = require("/sessions/upbeat-sweet-faraday/mnt/outputs/node_modules/pptxgenjs");
+const path = require("path");
+const pptxgen = require("pptxgenjs");
 
 let pres = new pptxgen();
 pres.layout = 'LAYOUT_16x9';
@@ -20,7 +21,7 @@ const C = {
   darkText:   '1A0A2E',
 };
 
-const IMG = '/sessions/upbeat-sweet-faraday/mnt/outputs/';
+const IMG = path.join(__dirname, '..', 'charts') + path.sep;
 
 function titleCard(slide, label, color=C.lightPurple) {
   slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
@@ -529,7 +530,7 @@ function slideNum(slide, n) {
 }
 
 // ── Write ──────────────────────────────────────────────────
-const OUT = '/sessions/upbeat-sweet-faraday/mnt/outputs/PREZ_NOVI_IA.pptx';
+const OUT = path.join(__dirname, '..', 'PREZ_NOVI_IA.pptx');
 pres.writeFile({fileName: OUT}).then(() => {
   console.log('PPTX created:', OUT);
 }).catch(e => console.error(e));
