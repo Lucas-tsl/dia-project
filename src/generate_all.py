@@ -12,7 +12,12 @@ import xgboost as xgb
 import warnings
 warnings.filterwarnings('ignore')
 
-OUT = "/sessions/upbeat-sweet-faraday/mnt/outputs/"
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "charts") + os.sep
+DATA = os.path.join(ROOT, "data") + os.sep
+os.makedirs(OUT, exist_ok=True)
+os.makedirs(DATA, exist_ok=True)
 np.random.seed(42)
 
 # ─── 1. DATASET ────────────────────────────────────────────────────────────────
@@ -67,7 +72,7 @@ df = pd.DataFrame({
     'is_abandoned': is_abandoned
 })
 
-df.to_csv(OUT + "sessions_novi_dataset.csv", index=False)
+df.to_csv(DATA + "sessions_novi_dataset.csv", index=False)
 print(f"Dataset: {len(df)} lignes, {df['is_abandoned'].mean()*100:.1f}% abandons")
 
 # ─── 2. ML PIPELINE ────────────────────────────────────────────────────────────
@@ -96,6 +101,16 @@ acc = accuracy_score(y_test, preds)
 prec = precision_score(y_test, preds)
 rec  = recall_score(y_test, preds)
 print(f"F1={f1:.2f}  Acc={acc:.2f}  Prec={prec:.2f}  Rec={rec:.2f}")
+
+# Repères pour lire ce score (données simulées) :
+# - classe majoritaire : prédit toujours « abandon » (~70 % des sessions) ;
+# - régression logistique : si un modèle linéaire fait presque aussi bien,
+#   c'est la règle de génération des données qui est facile, pas XGBoost qui est fort.
+from sklearn.linear_model import LogisticRegression
+f1_major = f1_score(y_test, np.ones_like(y_test))
+logreg = LogisticRegression(max_iter=1000).fit(X_train_sc, y_train)
+f1_logreg = f1_score(y_test, logreg.predict(X_test_sc))
+print(f"Repères : F1 classe majoritaire={f1_major:.2f}  F1 régression logistique={f1_logreg:.2f}")
 
 # ─── 3. COLOUR PALETTE ─────────────────────────────────────────────────────────
 PURPLE = '#6B2D8B'
@@ -350,6 +365,6 @@ print("Gantt OK")
 print("\nTous les fichiers générés :")
 import os
 for f in sorted(os.listdir(OUT)):
-    if f.endswith('.png') or f.endswith('.csv'):
+    if f.endswith('.png'):
         size = os.path.getsize(OUT+f)
         print(f"  {f}  ({size//1024} KB)")
